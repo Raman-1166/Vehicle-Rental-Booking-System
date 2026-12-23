@@ -1,12 +1,14 @@
 package com.example.demo.dto;
 
+import java.time.LocalDate;
+
 public class TripDto {
 	int id;
 	String title;
 	String routeDetails;
 	int vehicleid;
 	int driverid;
-	int duedate;
+	LocalDate duedate;
 	public int getId() {
 		return id;
 	}
@@ -37,10 +39,10 @@ public class TripDto {
 	public void setDriverid(int driverid) {
 		this.driverid = driverid;
 	}
-	public int getDuedate() {
+	public LocalDate getDuedate() {
 		return duedate;
 	}
-	public void setDuedate(int duedate) {
+	public void setDuedate(LocalDate duedate) {
 		this.duedate = duedate;
 	}
 

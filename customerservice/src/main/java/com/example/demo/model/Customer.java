@@ -9,10 +9,11 @@ import jakarta.persistence.Id;
 public class Customer {
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	int id;
-	String name;
-	String email;
-	int mobile;
+	private int id;
+	private String name;
+	private String email;
+	private String mobile;
+
 	public int getId() {
 		return id;
 	}
@@ -31,13 +32,10 @@ public class Customer {
 	public void setEmail(String email) {
 		this.email = email;
 	}
-	public int getMobile() {
+	public String getMobile() {
 		return mobile;
 	}
-	public void setMobile(int mobile) {
+	public void setMobile(String mobile) {
 		this.mobile = mobile;
 	}
-	
-	
-
 }

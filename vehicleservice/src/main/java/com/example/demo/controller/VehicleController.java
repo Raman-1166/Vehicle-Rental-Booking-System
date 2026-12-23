@@ -77,7 +77,7 @@ public class VehicleController {
 		}
 		else
 		{
-		 vehicleRepository.deleteAll();
+		 vehicleRepository.deleteById(id);
 		 return 1;
 	}
 	}	

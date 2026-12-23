@@ -77,7 +77,7 @@ public class CustomerController {
 		}
 		else
 		{
-		customerRepository.deleteAll();
+		customerRepository.deleteById(id);
 		return 1;
 	    }
 	}

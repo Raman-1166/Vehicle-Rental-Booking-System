@@ -45,6 +45,18 @@ public ResponseEntity<Payment> save(@RequestParam("bookingid")int bookingid,@Req
 	{
 		return ResponseEntity.notFound().build(); 
 	}
+	List<Payment> existing = paymentRepository.findByBookingid(bookingid);
+	for (Payment item : existing) {
+		if ("PENDING".equalsIgnoreCase(item.getStatus())) {
+			if (payment.getAmount() > 0) {
+				item.setAmount(payment.getAmount());
+			}
+			item.setStatus(payment.getStatus() != null ? payment.getStatus() : "PAID");
+			item.setPaymentDate(LocalDate.now());
+			Payment updated = paymentRepository.save(item);
+			return ResponseEntity.status(HttpStatus.CREATED).body(updated);
+		}
+	}
 	Payment pay=payment;
 	pay.setBookingid(bookingid);
 	pay.setCustomerid(customerid);
@@ -97,7 +109,7 @@ public ResponseEntity<Payment> delete(@PathVariable("id")int id)
 	}
 	else
 	{
-	paymentRepository.existsById(id);
+	paymentRepository.deleteById(id);
 	return ResponseEntity.ok(null);
 }
 	}

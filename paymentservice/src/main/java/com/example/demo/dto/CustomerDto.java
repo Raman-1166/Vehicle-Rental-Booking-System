@@ -4,7 +4,7 @@ public class CustomerDto {
 	int id;
 	String name;
 	String email;
-	int mobile;
+	String mobile;
 	public int getId() {
 		return id;
 	}
@@ -23,10 +23,10 @@ public class CustomerDto {
 	public void setEmail(String email) {
 		this.email = email;
 	}
-	public int getMobile() {
+	public String getMobile() {
 		return mobile;
 	}
-	public void setMobile(int mobile) {
+	public void setMobile(String mobile) {
 		this.mobile = mobile;
 	}
 
